@@ -535,7 +535,7 @@ $("#items").addEventListener("click", e => {
   save(); renderCart();
 });
 $("#sendOrder").onclick = () => {
-  const ids = Object.keys(cart); if(!ids.length) return;
+  const ids = Object.keys(cart).filter(id => cart[id]>0 && PRODUCTS.some(p=>p.id===id)); if(!ids.length) return;
   let total = 0;
   const lines = ids.map(id => {
     const p = PRODUCTS.find(x=>x.id===id); const sub = p.price*cart[id]; total += sub;
