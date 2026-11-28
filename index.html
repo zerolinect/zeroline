@@ -521,7 +521,7 @@
         <span class="halo"></span><span class="shine"></span><span class="glare"></span>
         <span class="hero-chip">Nuevos modelos</span>
         <img src="img/hero-productos.webp" alt="Audífonos CLK-02, AirPod Pro 3 y K-505" width="1200" height="638">
-        <span class="hero-price"><small>Desde</small>$32.000</span>
+        <span class="hero-price" id="heroPrice"><small>Desde</small>$35.200</span>
       </a>
     </div>
   </section>
@@ -756,7 +756,7 @@ const SOCIAL = {
 const PROMOS = [
   "Envíos a todo el país",
   "Arma tu pedido y envíalo por WhatsApp",
-  "Audífonos desde $32.000",
+  "Audífonos desde $35.200",
   "Garantía y soporte postventa"
 ];
 
@@ -771,33 +771,48 @@ const BLACK_FRIDAY = {
 /* DESCUENTOS — para mostrar un precio anterior tachado, agrega  antes:150000
    en la línea del producto (ej.: {id:"k7", price:110000, antes:130000, ...}). */
 
+/* DESCUENTO BLACK FRIDAY — agrega  bf:5  o  bf:10  (porcentaje) en la línea del producto.
+   Mientras el Black Friday esté activo, el precio baja solo y se muestra el anterior tachado
+   con la etiqueta "Black Friday -X%". Al terminar, todo vuelve al precio normal. */
+
 /* AGOTADO — para marcar un producto sin stock, agrega  agotado:true
    dentro de su línea en PRODUCTS (ej.: {id:"k7", agotado:true, ...}). */
 
 const PRODUCTS = [
-  {id:"airpod-pro-3", cat:"tws", kind:"Audífonos inalámbricos", name:"AirPod Pro 3", model:"1002807", price:120000, page:3, sub:"Sonido envolvente en cada momento.", badge:"Top",
+  {id:"airpod-pro-3", cat:"tws", kind:"Audífonos inalámbricos", name:"AirPod Pro 3", model:"1002807", price:132000, bf:10, page:3, sub:"Sonido envolvente en cada momento.", badge:"Top",
    specs:["Cancelación activa de ruido","Estuche con carga portátil","Llamadas manos libres nítidas","Sonido envolvente de alta calidad","Conexión Bluetooth rápida y estable"]},
-  {id:"clk-02", cat:"tws", kind:"Audífonos inalámbricos", name:"CLK-02", model:"1001489", price:60000, page:4, sub:"Sonido envolvente en cada momento.",
+  {id:"clk-02", cat:"tws", kind:"Audífonos inalámbricos", name:"CLK-02", model:"1001489", price:66000, bf:5, page:4, sub:"Sonido envolvente en cada momento.",
    specs:["Bluetooth 5.4 de conexión inalámbrica","Hasta 5 horas de música","Hasta 5 horas de llamadas","Carga rápida mediante USB Tipo C","Tiempo de carga: 1 hora","Alcance inalámbrico: hasta 10 metros","Pantalla LED indicadora de batería"]},
-  {id:"clk-03", cat:"tws", kind:"Audífonos deportivos", name:"CLK-03", model:"100170", price:70000, page:5, sub:"Sonido envolvente en cada momento.",
+  {id:"clk-03", cat:"tws", kind:"Audífonos deportivos", name:"CLK-03", model:"100170", price:77000, bf:5, page:5, sub:"Sonido envolvente en cada momento.",
    specs:["Audífonos inalámbricos deportivos","Bluetooth 5.4 de conexión inalámbrica","Hasta 5 horas de reproducción musical","Cancelación de ruido ambiental","Alcance inalámbrico: hasta 10 metros","Carga Tipo C: aproximadamente 1 hora","Potencia de audio: 3W x 2","Respuesta de frecuencia: 20Hz–20kHz"]},
-  {id:"k-505", cat:"tws", kind:"Audífonos inalámbricos", name:"K-505", model:"1000173", price:132000, page:6, sub:"Sonido envolvente en cada momento.", badge:"Premium",
+  {id:"k-505", cat:"tws", kind:"Audífonos inalámbricos", name:"K-505", model:"1000173", price:145200, bf:10, page:6, sub:"Sonido envolvente en cada momento.", badge:"Premium",
    specs:["Audífonos inalámbricos CLK K-505","Bluetooth 5.4 de conexión inalámbrica","Hasta 5 horas de reproducción musical","Sonido estéreo con bajos potentes","Altavoces dinámicos de 10 mm","Batería del estuche: 300 mAh","Carga completa: aprox. 1,5 horas","Control de música, volumen y llamadas"]},
-  {id:"clk-04", cat:"tws", kind:"Audífonos inalámbricos", name:"CLK-04", model:"1000172", price:56000, page:7, sub:"Sonido envolvente en cada momento.",
+  {id:"clk-04", cat:"tws", kind:"Audífonos inalámbricos", name:"CLK-04", model:"1000172", price:61600, bf:5, page:7, sub:"Sonido envolvente en cada momento.",
    specs:["Audífonos inalámbricos CLK-04","Bluetooth 5.4 de conexión inalámbrica","Hasta 5 horas de reproducción musical","Sonido estéreo con bajos potentes","Altavoces dinámicos de 10 mm","Batería del estuche: 300 mAh","Carga completa: aprox. 1,5 horas","Control de música, volumen y llamadas"]},
-  {id:"clk-01", cat:"tws", kind:"Audífonos in-ear", name:"CLK-01", model:"1000468", price:50000, page:8, sub:"Sonido envolvente en cada momento.",
+  {id:"clk-01", cat:"tws", kind:"Audífonos in-ear", name:"CLK-01", model:"1000468", price:55000, bf:5, page:8, sub:"Sonido envolvente en cada momento.",
    specs:["Audífonos inalámbricos CLK-01 In-Ear","Bluetooth 5.4 de conexión inalámbrica","Hasta 5 horas de reproducción musical","Cancelación de ruido ambiental","Sonido HD con bajos potentes","Alcance inalámbrico: hasta 10 metros","Carga Tipo C: aproximadamente 1 hora","Potencia de audio: 3 mW x 2"]},
-  {id:"akz-max-600", cat:"over", kind:"Diadema inalámbrica", name:"AKZ-MAX 600", model:"1005677", price:120000, page:9, sub:"Sonido envolvente en cada momento.",
+  {id:"akz-max-600", cat:"over", kind:"Diadema inalámbrica", name:"AKZ-MAX 600", model:"1005677", price:132000, bf:10, page:9, sub:"Sonido envolvente en cada momento.",
    specs:["Sonido envolvente, pantalla RGB digital y conexión Bluetooth estable","Plegables, con batería duradera, comodidad y múltiples funciones para música y llamadas","Pantalla digital RGB","Bluetooth 5.3 / 5.4","Sonido estéreo 3D","Batería de larga duración"]},
-  {id:"jbl-live-355", cat:"over", kind:"Cuellera Bluetooth", name:"JBL Live-355", model:"1002778", price:32000, page:10, sub:"Sonido envolvente en cada momento.", badge:"Mejor precio",
+  {id:"jbl-live-355", cat:"over", kind:"Cuellera Bluetooth", name:"JBL Live-355", model:"1002778", price:35200, bf:5, page:10, sub:"Sonido envolvente en cada momento.", badge:"Mejor precio",
    specs:["Auriculares Bluetooth JBL MJ-6955 con banda para el cuello y audio de alta resolución (Hi-Res)","Conectividad Bluetooth con función de cancelación de ruido","Micrófono integrado para llamadas manos libres","Conector USB Tipo C con cable de 0,5 m a 0,9 m","Batería de larga duración"]},
-  {id:"sby174", cat:"power", kind:"Power bank", name:"Power SBY174 10.000", model:"1003593", price:110000, page:11, sub:"Carga tu mundo en cualquier lugar.",
+  {id:"sby174", cat:"power", kind:"Power bank", name:"Power SBY174 10.000", model:"1003593", price:121000, bf:10, page:11, sub:"Carga tu mundo en cualquier lugar.",
    specs:["Power Bank Sennbeyer SBY-174","Capacidad de batería: 10.000 mAh","Carga rápida: hasta 22.5W","Tecnología Power Delivery: PD 20W","Cables integrados: Tipo C y Lightning","Pantalla LED: porcentaje de batería","Doble puerto USB: carga simultánea","Protección inteligente contra sobrecalentamiento"]},
-  {id:"k7", cat:"power", kind:"Power bank", name:"Power Bank K7 10.000", model:"1000407", price:110000, page:12, sub:"Carga tu mundo en cualquier lugar.",
+  {id:"k7", cat:"power", kind:"Power bank", name:"Power Bank K7 10.000", model:"1000407", price:121000, bf:10, page:12, sub:"Carga tu mundo en cualquier lugar.",
    specs:["Capacidad de batería: 10.000 mAh","Carga rápida: hasta 22.5W","Potencia anunciada: 66W Super Fast Charge","Conexiones: USB, Tipo C, Micro USB y Lightning","Pantalla digital: porcentaje de batería","Capacidad nominal: 6.500 mAh","Diseño compacto: portátil y ligero"]},
-  {id:"iphone-lightning", cat:"wired", kind:"Audífonos con cable", name:"iPhone Original Tipo Lightning", model:"1001605", price:40000, page:13, sub:"Sonido envolvente en cada momento.",
+  {id:"iphone-lightning", cat:"wired", kind:"Audífonos con cable", name:"iPhone Original Tipo Lightning", model:"1001605", price:44000, bf:5, page:13, sub:"Sonido envolvente en cada momento.",
    specs:["Los EarPods se definen por la geometría del oído, lo que los hace más cómodos","Micrófono incorporado para realizar llamadas","Compatibles con dispositivos con conector Lightning e iOS 10 o posterior","Longitud del cable: 1,2 m"]}
 ];
+
+/* Aplica los descuentos de Black Friday (redondeados a la centena) */
+const bfEnd = new Date(BLACK_FRIDAY.termina).getTime();
+const bfOn = () => BLACK_FRIDAY.activo && Date.now() < bfEnd;
+if(bfOn()) PRODUCTS.forEach(p => {
+  if(!p.bf) return;
+  p.antes = p.price;
+  p.price = Math.round(p.price * (1 - p.bf / 100) / 100) * 100;
+});
+const minPrice = Math.min(...PRODUCTS.filter(p => p.cat !== "power").map(p => p.price));
+PROMOS[PROMOS.findIndex(t => t.startsWith("Audífonos desde"))] = "Audífonos desde " + "$" + minPrice.toLocaleString("es-CO");
 
 const FILTERS = [
   {id:"all", label:"Todos"},
@@ -817,6 +832,7 @@ const CATS = [
 
 const fmt = n => "$" + n.toLocaleString("es-CO");
 const $ = s => document.querySelector(s);
+$("#heroPrice").innerHTML = "<small>Desde</small>" + fmt(minPrice);
 const waUrl = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 /* ---------- Render productos ---------- */
@@ -826,7 +842,7 @@ const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase
 const off = p => p.antes > p.price ? Math.round((1 - p.price / p.antes) * 100) : 0;
 const priceHtml = p => `${p.antes > p.price ? `<s class="old">${fmt(p.antes)}</s>` : ""}<span class="price">${fmt(p.price)}</span>`;
 const badgeHtml = p => p.agotado ? `<span class="badge out">Agotado</span>`
-  : off(p) ? `<span class="badge sale">-${off(p)}%</span>`
+  : off(p) ? `<span class="badge sale">${p.bf && bfOn() ? "Black Friday " : ""}-${off(p)}%</span>`
   : p.badge ? `<span class="badge">${p.badge}</span>` : "";
 function renderGrid(){
   const q = norm(state.q.trim());
@@ -873,12 +889,10 @@ $("#sort").addEventListener("change", e => { state.sort = e.target.value; render
 renderGrid();
 
 /* ---------- Black Friday ---------- */
-const bfEnd = new Date(BLACK_FRIDAY.termina).getTime();
-const bfOn = () => BLACK_FRIDAY.activo && Date.now() < bfEnd;
 if(bfOn()){
   $("#bf").hidden = false;
   $("#bfSub").textContent = BLACK_FRIDAY.texto;
-  PROMOS.unshift("BLACK FRIDAY: precios especiales por tiempo limitado");
+  PROMOS.unshift("BLACK FRIDAY: 5% y 10% de descuento por tiempo limitado");
   const units = [...$("#bfCount").querySelectorAll("b")];
   const pad = n => String(n).padStart(2, "0");
   const tick = () => {
@@ -1009,7 +1023,7 @@ $("#sendOrder").onclick = () => {
   let total = 0;
   const lines = ids.map(id => {
     const p = PRODUCTS.find(x=>x.id===id); const sub = p.price*cart[id]; total += sub;
-    return `• ${cart[id]} x ${p.name} (Mod. #${p.model}) — ${fmt(sub)}`;
+    return `• ${cart[id]} x ${p.name} (Mod. #${p.model}) — ${fmt(sub)}${off(p) && p.bf ? ` (Black Friday -${p.bf}%)` : ""}`;
   });
   const msg = `¡Hola ZERO LINE! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}\n\nMi ciudad es: `;
   window.open(waUrl(msg), "_blank", "noopener");
