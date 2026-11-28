@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --lime:#d8f50a;
@@ -184,6 +185,72 @@
   .wa-float{position:fixed;right:22px;bottom:22px;z-index:45;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
   .wa-float:hover{transform:scale(1.06)}
 
+  /* ---------- Movimiento y luces ---------- */
+  /* barra de progreso de scroll bajo el header */
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--lime));transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 10px var(--lime)}
+  /* luces que flotan en la portada */
+  .hero::before{animation:stripes 30s linear infinite}
+  @keyframes stripes{to{background-position:290px 135px,0 0}}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;mix-blend-mode:screen;opacity:.55}
+  .glow.g1{width:420px;height:420px;background:rgba(216,245,10,.28);top:-120px;left:-80px;animation:drift1 18s ease-in-out infinite alternate}
+  .glow.g2{width:360px;height:360px;background:rgba(216,245,10,.22);bottom:-140px;right:10%;animation:drift2 22s ease-in-out infinite alternate}
+  .glow.g3{width:220px;height:220px;background:rgba(255,255,255,.08);top:30%;left:45%;animation:drift1 26s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{to{transform:translate(160px,90px) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-180px,-70px) scale(.9)}}
+  /* título con brillo que recorre "en conexión" */
+  .hero h1 span{background:linear-gradient(100deg,var(--lime) 40%,#fbffd6 50%,var(--lime) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s ease-in-out infinite}
+  @keyframes shimmer{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+  /* banner: producto flotando, halo que respira y reflejo que lo cruza */
+  .hero-art{overflow:visible;isolation:isolate}
+  .hero-art img{animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .hero-art .halo{position:absolute;inset:20% 15% 5%;border-radius:50%;background:radial-gradient(closest-side,rgba(216,245,10,.35),transparent);filter:blur(20px);z-index:-1;animation:breathe 6s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.45;transform:scale(.9)}}
+  .hero-art .shine{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
+  .hero-art .shine::before{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(20deg);animation:sweep 7s ease-in-out infinite}
+  @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+  .hero-art::after{animation:corner 3s ease-in-out infinite}
+  @keyframes corner{50%{filter:drop-shadow(0 0 8px var(--lime))}}
+  .hero-chip::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:1px;animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.2}}
+  /* botones con destello */
+  .btn-lime,.btn-dark{position:relative;overflow:hidden}
+  .btn-lime::after,.btn-dark::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnshine 4.5s ease-in-out infinite}
+  .btn-dark::after{background:linear-gradient(100deg,transparent,rgba(216,245,10,.25),transparent)}
+  @keyframes btnshine{0%,70%{left:-80%}100%{left:140%}}
+  /* franja verde con reflejo */
+  .trust{position:relative;overflow:hidden}
+  .trust::after{content:"";position:absolute;top:0;left:-30%;width:25%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweepx 8s ease-in-out infinite;pointer-events:none}
+  @keyframes sweepx{0%,65%{left:-30%}100%{left:120%}}
+  /* tarjetas: luz que sigue al cursor y borde iluminado */
+  .card{position:relative}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(216,245,10,.14),transparent 60%)}
+  .card:hover::after{opacity:1}
+  .card:hover{box-shadow:0 18px 50px -18px rgba(216,245,10,.35)}
+  .add{position:relative}
+  .add:hover{box-shadow:0 0 0 6px rgba(216,245,10,.18)}
+  .cat .ico{transition:transform .3s}
+  .cat:hover .ico{transform:rotate(-8deg) scale(1.08)}
+  /* llamado final con rayas en movimiento */
+  .cta::after{animation:ctastripes 6s linear infinite}
+  @keyframes ctastripes{to{background-position:32.6px 15.2px}}
+  /* WhatsApp con onda */
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(1.6);opacity:0}}
+  .wa-float{transition:transform .2s}
+  /* contador del pedido salta al agregar */
+  .cart-count.bump{animation:bump .45s ease}
+  @keyframes bump{40%{transform:scale(1.5)}}
+  /* aparición al hacer scroll */
+  .js [data-reveal]{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js [data-reveal].in{opacity:1;translate:0 0}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important}
+    .js [data-reveal]{opacity:1;translate:none}
+    .glow{display:none}
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;padding:50px 0 60px}
@@ -245,10 +312,12 @@
       <span class="cart-count" id="cartCount">0</span>
     </button>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <main id="inicio">
   <section class="hero">
+    <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <div class="wrap hero-grid">
       <div>
         <span class="tag">Tecnología sin límites</span>
@@ -266,6 +335,7 @@
         </div>
       </div>
       <a class="hero-art" href="#productos" aria-label="Ver productos destacados">
+        <span class="halo"></span><span class="shine"></span>
         <span class="hero-chip">Nuevos modelos</span>
         <img src="img/hero-productos.png" alt="Audífonos CLK-02, AirPod Pro 3 y K-505" width="1200" height="638">
         <span class="hero-price"><small>Desde</small>$32.000</span>
@@ -443,8 +513,8 @@ const waUrl = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
 const grid = $("#grid");
 function renderGrid(filter="all"){
   const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter);
-  grid.innerHTML = list.map(p => `
-    <article class="card">
+  grid.innerHTML = list.map((p, i) => `
+    <article class="card" data-reveal style="--d:${(i % 4) * 0.08}s">
       <div class="photo" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}">
         ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
         <img src="img/productos/${p.id}.jpg" alt="${p.name}" loading="lazy">
@@ -471,11 +541,12 @@ filtersEl.addEventListener("click", e => {
   const b = e.target.closest("[data-filter]"); if(!b) return;
   filtersEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
   renderGrid(b.dataset.filter);
+  watchReveal();
 });
 renderGrid();
 
-$("#cats").innerHTML = CATS.map(c => `
-  <a class="cat wa-link" href="#" data-msg="¡Hola ZERO LINE! Quiero consultar precios de ${c.name.toLowerCase()}.">
+$("#cats").innerHTML = CATS.map((c, i) => `
+  <a class="cat wa-link" data-reveal style="--d:${i * 0.08}s" href="#" data-msg="¡Hola ZERO LINE! Quiero consultar precios de ${c.name.toLowerCase()}.">
     <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></div>
     <h3>${c.name}</h3>
     <p>${c.desc}</p>
@@ -532,6 +603,7 @@ const save = () => { try { localStorage.setItem("zl-cart", JSON.stringify(cart))
 
 function addToCart(id){
   cart[id] = (cart[id]||0) + 1; save(); renderCart();
+  const cc = $("#cartCount"); cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump");
   toast(`${PRODUCTS.find(p=>p.id===id).name} agregado al pedido`);
 }
 function renderCart(){
@@ -580,6 +652,33 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("sh
 
 $("#year").textContent = new Date().getFullYear();
 renderCart();
+
+/* ---------- Movimiento ---------- */
+// Aparición suave al hacer scroll
+document.querySelectorAll(".head, .cta, .hero-stats").forEach(el => el.setAttribute("data-reveal", ""));
+const revealObs = "IntersectionObserver" in window
+  ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); revealObs.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"})
+  : null;
+function watchReveal(){
+  document.querySelectorAll("[data-reveal]:not(.in)").forEach(el => revealObs ? revealObs.observe(el) : el.classList.add("in"));
+}
+watchReveal();
+
+// Luz que sigue al cursor en las tarjetas
+grid.addEventListener("pointermove", e => {
+  const c = e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+// Barra de progreso bajo el header
+const prog = $("#progress");
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.setProperty("--p", h > 0 ? (scrollY / h).toFixed(4) : 0);
+};
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
 </script>
 </body>
 </html>
