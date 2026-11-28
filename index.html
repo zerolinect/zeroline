@@ -216,6 +216,15 @@
     .card .foot{padding-top:10px;gap:6px}
     .card .price{font-size:22px}
     .add{width:38px;height:38px;flex-shrink:0}
+    /* Banner justo debajo del título */
+    .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .hero-grid > div:first-child{display:contents}
+    .hero-grid .tag{order:1;align-self:flex-start}
+    .hero h1{order:2}
+    .hero-art{order:3;margin:8px 0 30px;max-width:none}
+    .hero p.lead{order:4}
+    .hero-ctas{order:5}
+    .hero-stats{order:6}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
