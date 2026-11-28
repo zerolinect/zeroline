@@ -202,6 +202,21 @@
     .hero-stats{gap:22px}
     section.block{padding:64px 0}
   }
+  /* Móvil: 2 productos por fila */
+  @media (max-width:600px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .card .photo{aspect-ratio:1/1}
+    .badge{top:8px;left:8px;font-size:9px;padding:4px 7px}
+    .card .body{padding:12px 12px 14px;gap:6px}
+    .card .kind{font-size:10px;letter-spacing:.08em}
+    .card h3{font-size:20px}
+    .card .model{font-size:11px}
+    .card ul{display:none}
+    .more{font-size:12px;text-align:left}
+    .card .foot{padding-top:10px;gap:6px}
+    .card .price{font-size:22px}
+    .add{width:38px;height:38px;flex-shrink:0}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
