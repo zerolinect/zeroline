@@ -102,6 +102,75 @@
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
   .head h2{font-size:clamp(40px,5vw,64px);margin-top:10px}
   .filters{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* ---------- Barra de avisos ---------- */
+  .promo{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;font-weight:700;font-size:13px;letter-spacing:.04em;position:relative;z-index:41}
+  .promo-track{display:inline-flex;padding:8px 0;animation:marquee 32s linear infinite}
+  .promo:hover .promo-track{animation-play-state:paused}
+  .promo span{display:inline-flex;align-items:center;padding:0 28px}
+  .promo span::before{content:"";width:7px;height:7px;margin-right:28px;margin-left:-28px;background:#000;transform:skewX(-20deg)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- Black Friday ---------- */
+  .bf{position:relative;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+  .bf[hidden]{display:none}
+  .bf::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 90% at 85% 50%,rgba(216,245,10,.18),transparent 70%),radial-gradient(ellipse 40% 80% at 10% 0%,rgba(255,255,255,.06),transparent 70%);pointer-events:none}
+  .bf-stripes{position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(216,245,10,.06) 22px 26px);animation:bfStripes 14s linear infinite}
+  @keyframes bfStripes{to{background-position:47px 22px}}
+  .bf-grid{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:34px 0}
+  .bf-live{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#000;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:6px;transform:skewX(-8deg)}
+  .bf-live i{width:8px;height:8px;border-radius:50%;background:#000;animation:blink 1.2s ease-in-out infinite}
+  .bf-title{font-size:clamp(54px,8vw,104px);margin:12px 0 8px;line-height:.9}
+  .bf-black{color:transparent;-webkit-text-stroke:2px #fff}
+  .bf-friday{color:var(--lime);text-shadow:0 0 30px rgba(216,245,10,.45)}
+  .bf-sub{color:#cfd2d6;font-size:17px;max-width:32em}
+  .bf-side{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .bf-ends{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .bf-count{display:grid;grid-template-columns:repeat(4,minmax(64px,1fr));gap:10px}
+  .bf-count div{background:linear-gradient(180deg,#1c1e21,#0e0f10);border:1px solid var(--line);border-radius:12px;padding:12px 8px 10px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .bf-count b{display:block;font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-size:44px;line-height:1;color:var(--text)}
+  .bf-count b.flip{animation:flip .4s ease}
+  @keyframes flip{0%{opacity:.2;translate:0 -8px}100%{opacity:1;translate:0 0}}
+  .bf-count div:last-child b{color:var(--lime)}
+  .bf-count span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .bf-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  @media (max-width:860px){
+    .bf-grid{grid-template-columns:1fr;gap:18px;padding:28px 0}
+    .bf-count{width:100%;grid-template-columns:repeat(4,1fr)}
+    .bf-count b{font-size:34px}
+    .bf-ctas .btn{flex:1}
+  }
+
+  /* ---------- Buscador y orden ---------- */
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:-12px 0 26px}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;color:var(--muted);transition:border-color .2s}
+  .search:focus-within{border-color:var(--lime);color:var(--lime)}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:15px;padding:13px 0}
+  .search input::placeholder{color:#6e7278}
+  #sort{background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8f50a' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat;
+    -webkit-appearance:none;appearance:none;border:1.5px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-weight:600;font-size:15px;padding:12px 40px 12px 14px;cursor:pointer}
+  #sort:focus{outline:0;border-color:var(--lime)}
+  #sort option{background:var(--panel)}
+  .no-results{color:var(--muted);text-align:center;padding:40px 10px}
+  .no-results a{color:var(--lime);font-weight:700}
+
+  /* ---------- Precio anterior y descuento ---------- */
+  .prices{display:flex;flex-direction:column;line-height:1}
+  .old{color:var(--muted);font-size:14px;margin-bottom:4px}
+  #dPrice{display:flex;flex-direction:column}
+  #dPrice .old{font-size:18px;font-family:"Barlow";font-style:normal}
+  #dPrice .price{font-size:46px}
+  .badge.sale{background:var(--lime);color:#000}
+
+  /* ---------- Relacionados ---------- */
+  .related{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+  .rel-title{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rel{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;transition:border-color .2s,transform .2s}
+  .rel:hover{border-color:var(--lime);transform:translateY(-2px)}
+  .rel img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--paper)}
+  .rel span{font-size:13px;font-weight:600;line-height:1.2}
+  .rel b{font-size:13px;color:var(--lime)}
   .chip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:14px;color:var(--muted);transition:.15s}
   .chip:hover{color:var(--text);border-color:#555}
   .chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#000}
@@ -384,6 +453,7 @@
 </head>
 <body>
 
+<div class="promo" aria-label="Avisos de la tienda"><div class="promo-track" id="promo"></div></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio" aria-label="ZERO LINE inicio"><img src="img/logo.png" alt="ZERO LINE"></a>
@@ -403,6 +473,31 @@
 </header>
 
 <main id="inicio">
+  <!-- ===== Banner Black Friday (se configura en BLACK_FRIDAY, dentro del <script>) ===== -->
+  <section class="bf" id="bf" hidden aria-label="Black Friday">
+    <div class="bf-stripes"></div>
+    <div class="wrap bf-grid">
+      <div class="bf-text">
+        <span class="bf-live"><i></i>Ofertas activas</span>
+        <h2 class="display bf-title"><span class="bf-black">Black</span> <span class="bf-friday">Friday</span></h2>
+        <p class="bf-sub" id="bfSub"></p>
+      </div>
+      <div class="bf-side">
+        <span class="bf-ends">Termina en</span>
+        <div class="bf-count" id="bfCount" role="timer" aria-live="off">
+          <div><b data-u="d">00</b><span>Días</span></div>
+          <div><b data-u="h">00</b><span>Horas</span></div>
+          <div><b data-u="m">00</b><span>Min</span></div>
+          <div><b data-u="s">00</b><span>Seg</span></div>
+        </div>
+        <div class="bf-ctas">
+          <a class="btn btn-lime" href="#productos">Ver ofertas</a>
+          <a class="btn btn-ghost wa-link" href="#" data-msg="¡Hola ZERO LINE! Quiero conocer las ofertas de Black Friday.">Preguntar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="hero">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <div class="spot"></div><div class="beam"></div><div class="particles" id="particles"></div>
@@ -449,7 +544,19 @@
         </div>
         <div class="filters" role="group" aria-label="Filtrar productos" id="filters"></div>
       </div>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Buscar producto o modelo…" aria-label="Buscar productos" autocomplete="off">
+        </label>
+        <select id="sort" aria-label="Ordenar productos">
+          <option value="">Destacados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+        </select>
+      </div>
       <div class="grid" id="grid"></div>
+      <p class="no-results" id="noResults" hidden>No encontramos productos con esa búsqueda. <a class="wa-link" href="#" data-msg="¡Hola ZERO LINE! Busco un producto que no encontré en la página.">Pregúntanos por WhatsApp →</a></p>
     </div>
   </section>
 
@@ -591,6 +698,10 @@
           <button class="btn btn-lime" id="dAdd">Agregar al pedido</button>
           <button class="btn btn-ghost" id="dSheet">Ver ficha original</button>
         </div>
+        <div class="related">
+          <span class="rel-title">También te puede interesar</span>
+          <div class="rel-grid" id="dRel"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -639,6 +750,26 @@ const SOCIAL = {
   tiktok:    "",   // ej.: "https://www.tiktok.com/@zeroline"
   facebook:  ""    // ej.: "https://www.facebook.com/zeroline"
 };
+
+/* BARRA DE AVISOS — los mensajes que pasan en la franja verde de arriba.
+   Escribe solo cosas que de verdad ofreces. */
+const PROMOS = [
+  "Envíos a todo el país",
+  "Arma tu pedido y envíalo por WhatsApp",
+  "Audífonos desde $32.000",
+  "Garantía y soporte postventa"
+];
+
+/* BLACK FRIDAY — el banner se muestra solo mientras  activo  sea true
+   y no haya pasado la fecha  termina  (hora de Colombia). Después se oculta solo. */
+const BLACK_FRIDAY = {
+  activo:  true,
+  termina: "2026-11-30T23:59:59-05:00",
+  texto:   "Precios especiales en audífonos, power banks y accesorios por tiempo limitado. ¡Aprovecha antes de que se acaben!"
+};
+
+/* DESCUENTOS — para mostrar un precio anterior tachado, agrega  antes:150000
+   en la línea del producto (ej.: {id:"k7", price:110000, antes:130000, ...}). */
 
 /* AGOTADO — para marcar un producto sin stock, agrega  agotado:true
    dentro de su línea en PRODUCTS (ej.: {id:"k7", agotado:true, ...}). */
@@ -690,12 +821,23 @@ const waUrl = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`
 
 /* ---------- Render productos ---------- */
 const grid = $("#grid");
-function renderGrid(filter="all"){
-  const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter);
+const state = {filter:"all", q:"", sort:""};
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const off = p => p.antes > p.price ? Math.round((1 - p.price / p.antes) * 100) : 0;
+const priceHtml = p => `${p.antes > p.price ? `<s class="old">${fmt(p.antes)}</s>` : ""}<span class="price">${fmt(p.price)}</span>`;
+const badgeHtml = p => p.agotado ? `<span class="badge out">Agotado</span>`
+  : off(p) ? `<span class="badge sale">-${off(p)}%</span>`
+  : p.badge ? `<span class="badge">${p.badge}</span>` : "";
+function renderGrid(){
+  const q = norm(state.q.trim());
+  let list = PRODUCTS.filter(p => state.filter==="all" || p.cat===state.filter);
+  if(q) list = list.filter(p => norm([p.name, p.kind, p.model, ...p.specs].join(" ")).includes(q));
+  if(state.sort) list = [...list].sort((a, b) => state.sort==="asc" ? a.price - b.price : b.price - a.price);
+  $("#noResults").hidden = list.length > 0;
   grid.innerHTML = list.map((p, i) => `
     <article class="card${p.agotado ? " sold" : ""}" data-reveal style="--d:${(i % 4) * 0.08}s">
       <div class="photo" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}">
-        ${p.agotado ? `<span class="badge out">Agotado</span>` : p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        ${badgeHtml(p)}
         <img src="img/productos/${p.id}.webp" alt="${p.name}" loading="lazy">
       </div>
       <div class="body">
@@ -705,7 +847,7 @@ function renderGrid(filter="all"){
         <ul>${p.specs.slice(0,3).map(s=>`<li>${s}</li>`).join("")}</ul>
         <button class="more" data-open="${p.id}">Ver todas las características</button>
         <div class="foot">
-          <span class="price">${fmt(p.price)}</span>
+          <div class="prices">${priceHtml(p)}</div>
           <button class="add" data-add="${p.id}" ${p.agotado ? "disabled" : ""} aria-label="${p.agotado ? `${p.name} agotado` : `Agregar ${p.name} al pedido`}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
@@ -719,10 +861,39 @@ filtersEl.innerHTML = FILTERS.map(f => `<button class="chip" data-filter="${f.id
 filtersEl.addEventListener("click", e => {
   const b = e.target.closest("[data-filter]"); if(!b) return;
   filtersEl.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
-  renderGrid(b.dataset.filter);
-  watchReveal();
+  state.filter = b.dataset.filter;
+  renderGrid(); watchReveal();
 });
+let qTimer;
+$("#q").addEventListener("input", e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = e.target.value; renderGrid(); watchReveal(); }, 150);
+});
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); watchReveal(); });
 renderGrid();
+
+/* ---------- Black Friday ---------- */
+const bfEnd = new Date(BLACK_FRIDAY.termina).getTime();
+const bfOn = () => BLACK_FRIDAY.activo && Date.now() < bfEnd;
+if(bfOn()){
+  $("#bf").hidden = false;
+  $("#bfSub").textContent = BLACK_FRIDAY.texto;
+  PROMOS.unshift("BLACK FRIDAY: precios especiales por tiempo limitado");
+  const units = [...$("#bfCount").querySelectorAll("b")];
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    const left = Math.max(0, bfEnd - Date.now());
+    if(!left){ $("#bf").hidden = true; clearInterval(bfTimer); return; }
+    const t = Math.floor(left / 1000);
+    const v = {d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60};
+    units.forEach(b => { const nv = pad(v[b.dataset.u]); if(b.textContent !== nv){ b.textContent = nv; b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip"); } });
+  };
+  const bfTimer = setInterval(tick, 1000); tick();
+}
+
+/* ---------- Barra de avisos ---------- */
+const promoItems = PROMOS.map(t => `<span>${t}</span>`).join("");
+$("#promo").innerHTML = promoItems + promoItems;
 
 $("#cats").innerHTML = CATS.map((c, i) => `
   <a class="cat wa-link" data-reveal style="--d:${i * 0.08}s" href="#" data-msg="¡Hola ZERO LINE! Quiero consultar precios de ${c.name.toLowerCase()}.">
@@ -763,11 +934,22 @@ function openProduct(id){
   $("#dSub").textContent = p.sub;
   $("#dSpecs").innerHTML = p.specs.map(s => `<li>${s}</li>`).join("");
   $("#dModel").textContent = "#" + p.model;
-  $("#dPrice").textContent = fmt(p.price);
+  $("#dPrice").innerHTML = priceHtml(p);
   $("#dAdd").disabled = !!p.agotado;
   $("#dAdd").textContent = p.agotado ? "Agotado" : "Agregar al pedido";
-  dlg.showModal();
+  // relacionados: misma categoría primero, luego el resto; sin el actual ni agotados
+  const rel = [...PRODUCTS.filter(x => x.cat===p.cat), ...PRODUCTS.filter(x => x.cat!==p.cat)]
+    .filter(x => x.id!==p.id && !x.agotado).slice(0, 3);
+  $("#dRel").innerHTML = rel.map(x => `
+    <button class="rel" data-rel="${x.id}" aria-label="Ver ${x.name}">
+      <img src="img/productos/${x.id}.webp" alt="" loading="lazy">
+      <span>${x.name}</span><b>${fmt(x.price)}</b>
+    </button>`).join("");
+  if(!dlg.open) dlg.showModal();
+  dlg.querySelector(".info").scrollTop = 0;
+  dlg.querySelector(".modal").scrollTop = 0;
 }
+$("#dRel").addEventListener("click", e => { const r = e.target.closest("[data-rel]"); if(r) openProduct(r.dataset.rel); });
 $("#dAdd").onclick = () => { addToCart(current.id); dlg.close(); };
 $("#dSheet").onclick = () => {
   $("#sheetImg").src = `img/fichas/pag${String(current.page).padStart(2,"0")}.webp`;
