@@ -21,6 +21,36 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de ZERO LINE junto a audífonos inalámbricos">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="manifest" href="site.webmanifest">
+<!-- Datos estructurados: Google entiende que es una tienda, su contacto y sus políticas -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": "https://zerolinect.github.io/zeroline/#tienda",
+  "name": "ZERO LINE",
+  "slogan": "Conectado a tu estilo",
+  "description": "Audífonos, power banks, cargadores, cables y accesorios para celular con envíos a todo Colombia.",
+  "url": "https://zerolinect.github.io/zeroline/",
+  "logo": "https://zerolinect.github.io/zeroline/img/icon-512.png",
+  "image": "https://zerolinect.github.io/zeroline/img/compartir.jpg",
+  "founder": {"@type": "Person", "name": "Ronny Jesus"},
+  "areaServed": {"@type": "Country", "name": "Colombia"},
+  "currenciesAccepted": "COP",
+  "sameAs": ["https://www.instagram.com/ronnyjesus96/"],
+  "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+57-311-395-9209", "availableLanguage": "es", "url": "https://wa.me/573113959209"},
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "CO",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 5,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/ReturnShippingFees",
+    "merchantReturnLink": "https://zerolinect.github.io/zeroline/garantia.html"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -407,6 +437,65 @@
     .js [data-reveal]{translate:none}
   }
 
+  /* ---------- Formulario de pedido ---------- */
+  .order-dlg{max-width:min(560px,94vw)}
+  .order{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 28px 26px;max-height:92vh;overflow:auto}
+  .order h3{font-size:40px;margin:8px 0 6px}
+  .order .sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .field{display:grid;gap:6px;margin-bottom:14px}
+  .field label{font-weight:700;font-size:14px}
+  .field label small{color:var(--muted);font-weight:500}
+  .field input,.field textarea{width:100%;background:var(--ink);border:1.5px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:12px 14px;outline:0;transition:border-color .2s}
+  .field textarea{resize:vertical;min-height:70px}
+  .field input:focus,.field textarea:focus{border-color:var(--lime)}
+  .field input::placeholder,.field textarea::placeholder{color:#6e7278}
+  .field .err{display:none;color:#ff8a7a;font-size:13px;font-weight:600}
+  .field.invalid input{border-color:#ff6b5b}
+  .field.invalid .err{display:block}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .summary{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 16px;font-size:14px}
+  .summary b.t{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .summary ul{list-style:none;display:grid;gap:6px}
+  .summary li{display:flex;justify-content:space-between;gap:12px}
+  .summary li span:last-child{color:var(--lime);font-weight:700;white-space:nowrap}
+  .summary .sum-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-weight:700}
+  .summary .sum-total .price{font-size:26px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfd2d6;margin:4px 0 6px;cursor:pointer}
+  .check input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--lime)}
+  .check a{color:var(--lime);font-weight:600}
+  .check.invalid{color:#ff8a7a}
+  .order .btn{width:100%;margin-top:12px}
+  .btn-wa{background:#25d366;color:#04120a}
+  .btn-wa:hover{background:#3be37b}
+  .order .note{margin-top:10px}
+
+  /* ---------- Reseñas ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;gap:12px;position:relative;transition:border-color .2s}
+  .review:hover{border-color:rgba(216,245,10,.5)}
+  .review::before{content:"\201C";position:absolute;top:6px;right:18px;font-family:"Barlow Condensed";font-weight:900;font-size:80px;line-height:1;color:rgba(216,245,10,.15)}
+  .stars{display:flex;gap:3px;color:var(--lime)}
+  .stars svg{width:18px;height:18px}
+  .stars .off{color:#3a3d42}
+  .review p{color:#cfd2d6;font-size:15px;flex:1}
+  .review .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+  .avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:900;font-style:italic;font-size:20px}
+  .review .who b{display:block;font-size:15px}
+  .review .who small{color:var(--muted);font-size:13px}
+  .review-cta{background:linear-gradient(160deg,#1c1e21,#0b0c0d 70%);border:1px dashed rgba(216,245,10,.45);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:flex-start}
+  .review-cta h3{font-family:"Barlow Condensed";font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;line-height:1}
+  .review-cta p{color:var(--muted);font-size:15px}
+  .reviews.solo{grid-template-columns:1fr}
+  .reviews.solo .review-cta{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:36px}
+  .reviews.solo .review-cta > div{max-width:36em}
+
+  /* ---------- Enlaces legales ---------- */
+  .legal-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+  .legal-links a{color:var(--muted)}
+  .legal-links a:hover{color:var(--lime)}
+  .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--lime);color:#000;font-weight:700;padding:10px 16px;border-radius:8px}
+  .skip:focus{left:8px}
+
   /* ---------- Responsive ---------- */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;padding:50px 0 60px}
@@ -428,6 +517,9 @@
     section.block{padding:64px 0}
     .info-grid{grid-template-columns:1fr}
     .faq summary{font-size:16px}
+    .row2{grid-template-columns:1fr}
+    .order{padding:26px 20px 22px}
+    .reviews.solo .review-cta{padding:26px 22px}
   }
   /* Móvil: 2 productos por fila */
   @media (max-width:600px){
@@ -457,14 +549,17 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#productos">Saltar al catálogo</a>
+<noscript><p style="background:#d8f50a;color:#000;padding:12px;text-align:center;font-weight:700">Activa JavaScript para ver el catálogo y armar tu pedido, o escríbenos por WhatsApp al +57 311 395 9209.</p></noscript>
 
 <div class="promo" aria-label="Avisos de la tienda"><div class="promo-track" id="promo"></div></div>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="ZERO LINE inicio"><img src="img/logo.png" alt="ZERO LINE"></a>
+    <a class="brand" href="#inicio" aria-label="ZERO LINE inicio"><img src="img/logo.png" alt="ZERO LINE" width="425" height="240"></a>
     <nav>
       <a href="#productos">Productos</a>
       <a href="#categorias">Categorías</a>
+      <a href="#resenas">Reseñas</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -525,7 +620,7 @@
       <a class="hero-art" href="#productos" aria-label="Ver productos destacados">
         <span class="halo"></span><span class="shine"></span><span class="glare"></span>
         <span class="hero-chip">Nuevos modelos</span>
-        <img src="img/hero-productos.webp" alt="Audífonos CLK-02, AirPod Pro 3 y K-505" width="1200" height="638">
+        <img src="img/hero-productos.webp" alt="Audífonos CLK-02, AirPod Pro 3 y K-505" width="1200" height="638" fetchpriority="high" decoding="async">
         <span class="hero-price" id="heroPrice"><small>Desde</small>$35.200</span>
       </a>
     </div>
@@ -592,7 +687,7 @@
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div>
           <span class="step">01</span>
           <h3>Arma tu pedido</h3>
-          <p>Agrega los productos con el botón <b>+</b> y revisa tu pedido. Lo envías por WhatsApp con un clic, ya con modelos y total.</p>
+          <p>Agrega los productos con el botón <b>+</b>, revisa tu pedido y llena tus datos. Lo envías por WhatsApp con un clic, ya con modelos y total.</p>
         </article>
         <article class="how" data-reveal style="--d:.08s">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg></div>
@@ -610,9 +705,23 @@
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke-linecap="round"/></svg></div>
           <span class="step">04</span>
           <h3>Garantía y soporte</h3>
-          <p>Tus productos tienen garantía. Si algo falla, escríbenos y te acompañamos en el proceso.</p>
+          <p><b>1 mes de garantía</b> por defectos de fábrica. Si algo falla, escríbenos y te acompañamos. <a href="garantia.html" style="color:var(--lime);font-weight:700">Ver condiciones →</a></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Reseñas de clientes (se llenan desde REVIEWS, dentro del <script>) ===== -->
+  <section class="block" id="resenas">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="tag">Lo que dicen nuestros clientes</span>
+          <h2 class="display">Reseñas<br>reales</h2>
+        </div>
+        <p style="color:var(--muted);max-width:28em">Opiniones de personas que ya compraron en ZERO LINE.</p>
+      </div>
+      <div class="reviews" id="reviews"></div>
     </div>
   </section>
 
@@ -629,7 +738,7 @@
       <div class="faq">
         <details data-reveal>
           <summary>¿Cómo hago un pedido?</summary>
-          <p>Agrega los productos que quieras con el botón <b>+</b>, abre <b>Mi pedido</b> arriba a la derecha y toca <b>Enviar pedido por WhatsApp</b>. Te llega un mensaje listo con los productos y el total; solo escribe tu ciudad y envíalo.</p>
+          <p>Agrega los productos que quieras con el botón <b>+</b>, abre <b>Mi pedido</b> arriba a la derecha y toca <b>Continuar con mi pedido</b>. Llena tu nombre, celular y ciudad, y toca <b>Enviar pedido por WhatsApp</b>: se abre el chat con todo listo, solo tienes que enviarlo.</p>
         </details>
         <details data-reveal>
           <summary>¿Hacen envíos a mi ciudad?</summary>
@@ -649,7 +758,11 @@
         </details>
         <details data-reveal>
           <summary>¿Los productos tienen garantía?</summary>
-          <p>Sí. Si tu producto presenta una falla, escríbenos por WhatsApp con tu número de pedido y te ayudamos con la garantía.</p>
+          <p>Sí. Todos tienen <b>1 mes de garantía por defectos de fábrica</b>, contado desde que recibes el producto. No cubre golpes, daños por agua o humedad, mal uso ni manipulación. Si tu producto falla, escríbenos por WhatsApp con fotos o un video. <a href="garantia.html" style="color:var(--lime);font-weight:700">Ver política de garantía →</a></p>
+        </details>
+        <details data-reveal>
+          <summary>¿Puedo devolver un producto si me arrepiento?</summary>
+          <p>Sí. Tienes <b>5 días hábiles</b> desde la entrega para ejercer el derecho de retracto, siempre que el producto esté sin usar y en su empaque original. El envío de la devolución corre por tu cuenta y te devolvemos el valor del producto. <a href="garantia.html#retracto" style="color:var(--lime);font-weight:700">Más información →</a></p>
         </details>
       </div>
     </div>
@@ -675,14 +788,21 @@
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <img src="img/logo.png" alt="ZERO LINE">
+      <img src="img/logo.png" alt="ZERO LINE" width="425" height="240" loading="lazy">
       <div>Gadgets · Accesorios · Tecnología</div>
       <div class="foot-links">
         <div class="social" id="social" aria-label="Redes sociales"></div>
         <a class="wa-link" href="#" data-msg="¡Hola ZERO LINE! 👋✨&#10;&#10;Vengo de su página web y quiero saber más de sus productos 😍📱" style="color:var(--lime);font-weight:700">Escríbenos por WhatsApp →</a>
       </div>
     </div>
-    <div class="copy">© <span id="year"></span> ZERO LINE. Precios en pesos colombianos (COP), sujetos a disponibilidad.</div>
+    <div class="copy">© <span id="year"></span> ZERO LINE. Precios en pesos colombianos (COP), sujetos a disponibilidad.
+      <nav class="legal-links" aria-label="Políticas de la tienda">
+        <a href="terminos.html">Términos y condiciones</a>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="garantia.html">Garantía y devoluciones</a>
+        <a href="https://www.sic.gov.co" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -730,10 +850,66 @@
   <div class="items" id="items"></div>
   <div class="total">
     <div><span>Total</span><span class="price" id="total">$0</span></div>
-    <button class="btn btn-lime" id="sendOrder">Enviar pedido por WhatsApp</button>
+    <button class="btn btn-lime" id="sendOrder">Continuar con mi pedido</button>
     <p class="note">El envío se calcula según tu ciudad.</p>
   </div>
 </aside>
+
+<!-- Formulario de pedido: se abre al continuar desde "Mi pedido" y envía todo por WhatsApp -->
+<dialog id="orderDlg" class="order-dlg" aria-labelledby="oTitle">
+  <div style="position:relative">
+    <button class="x" data-close aria-label="Cerrar formulario">×</button>
+    <form class="order" id="orderForm" novalidate>
+      <span class="tag">Último paso</span>
+      <h3 class="display" id="oTitle">Tus datos</h3>
+      <p class="sub">Llena estos datos y te llevamos a WhatsApp con tu pedido listo para enviar.</p>
+
+      <div class="field" id="fName">
+        <label for="oName">Nombre completo</label>
+        <input id="oName" name="name" type="text" autocomplete="name" placeholder="Ej.: Laura Gómez" required maxlength="60">
+        <span class="err">Escribe tu nombre.</span>
+      </div>
+      <div class="row2">
+        <div class="field" id="fPhone">
+          <label for="oPhone">Celular / WhatsApp</label>
+          <input id="oPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" required maxlength="16">
+          <span class="err">Escribe un celular de 10 dígitos.</span>
+        </div>
+        <div class="field" id="fCity">
+          <label for="oCity">Ciudad</label>
+          <input id="oCity" name="city" type="text" autocomplete="address-level2" placeholder="Ej.: Medellín" required maxlength="40">
+          <span class="err">Escribe tu ciudad.</span>
+        </div>
+      </div>
+
+      <div class="summary" aria-live="polite">
+        <b class="t">Tu pedido</b>
+        <ul id="oItems"></ul>
+        <div class="sum-total"><span>Total productos</span><span class="price" id="oTotal">$0</span></div>
+      </div>
+
+      <div class="field">
+        <label for="oNotes">Notas del pedido <small>(opcional)</small></label>
+        <textarea id="oNotes" name="notes" maxlength="300" placeholder="Color, barrio, horario de entrega o lo que necesites contarnos"></textarea>
+      </div>
+
+      <label class="check" id="fTerms">
+        <input type="checkbox" id="oTerms" required>
+        <span>Acepto los <a href="terminos.html" target="_blank">términos y condiciones</a> y autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank">política de privacidad</a> (Ley 1581 de 2012).</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="oRemember" checked>
+        <span>Recordar mis datos en este dispositivo para la próxima compra.</span>
+      </label>
+
+      <button type="submit" class="btn btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.4z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <p class="note">Enviar el pedido no genera ningún cobro. Te confirmamos disponibilidad, envío y forma de pago por WhatsApp.</p>
+    </form>
+  </div>
+</dialog>
 
 <a class="wa-float wa-link" href="#" data-msg="¡Hola ZERO LINE! 👋✨&#10;&#10;Estoy interesad@ en sus artículos 😍🎧🔋📱&#10;¿Me cuentan qué tienen disponible y sus precios? 🛒💸&#10;&#10;¡Gracias! 🙌" aria-label="Escribir por WhatsApp">
   <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.2 1.4z"/></svg>
@@ -752,7 +928,7 @@ const WHATSAPP = "573113959209";
 /* REDES SOCIALES — pega el enlace completo de cada perfil.
    Las que queden vacías ("") no se muestran en la página. */
 const SOCIAL = {
-  instagram: "",   // ej.: "https://www.instagram.com/zeroline"
+  instagram: "https://www.instagram.com/ronnyjesus96/",
   tiktok:    "",   // ej.: "https://www.tiktok.com/@zeroline"
   facebook:  ""    // ej.: "https://www.facebook.com/zeroline"
 };
@@ -773,6 +949,13 @@ const BLACK_FRIDAY = {
   termina: "2026-11-30T23:59:59-05:00",
   texto:   "Precios especiales en audífonos, power banks y accesorios por tiempo limitado. ¡Aprovecha antes de que se acaben!"
 };
+
+/* RESEÑAS — pega aquí solo opiniones REALES de tus clientes (con su permiso).
+   Copia una línea por reseña, separadas por coma. estrellas: de 1 a 5.
+   Ej.: {nombre:"Laura G.", ciudad:"Medellín", estrellas:5, producto:"CLK-02", texto:"Llegaron rapidísimo y suenan muy bien."},
+   Mientras la lista esté vacía, la sección invita a los clientes a dejar su reseña por WhatsApp. */
+const REVIEWS = [
+];
 
 /* DESCUENTOS — para mostrar un precio anterior tachado, agrega  antes:150000
    en la línea del producto (ej.: {id:"k7", price:110000, antes:130000, ...}). */
@@ -904,7 +1087,7 @@ function renderGrid(){
     <article class="card${p.agotado ? " sold" : ""}" data-pid="${p.id}" data-reveal style="--d:${(i % 4) * 0.08}s">
       <div class="photo" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}">
         ${badgeHtml(p)}
-        <img src="img/productos/${p.id}.webp" alt="${p.name}" loading="lazy">
+        <img src="img/productos/${p.id}.webp" alt="${p.kind} ${p.name}" width="1000" height="1250" loading="lazy" decoding="async">
       </div>
       <div class="body">
         <span class="kind">${p.kind}</span>
@@ -967,6 +1150,29 @@ $("#cats").innerHTML = CATS.map((c, i) => `
     <p>${c.desc}</p>
     <span>Consultar precio →</span>
   </a>`).join("");
+
+/* ---------- Reseñas ---------- */
+{
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+  const safe = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const list = REVIEWS.filter(r => r && r.nombre && r.texto);
+  const cards = list.map((r, i) => {
+    const n = Math.max(1, Math.min(5, Math.round(r.estrellas || 5)));
+    return `<figure class="review" data-reveal style="--d:${(i % 3) * 0.08}s">
+      <div class="stars" role="img" aria-label="${n} de 5 estrellas">${Array.from({length:5}, (_, k) => `<span class="${k < n ? "" : "off"}">${star}</span>`).join("")}</div>
+      <blockquote><p>${safe(r.texto)}</p></blockquote>
+      <figcaption class="who"><span class="avatar" aria-hidden="true">${safe(r.nombre.trim()[0].toUpperCase())}</span>
+        <span><b>${safe(r.nombre)}</b><small>${[r.ciudad, r.producto].filter(Boolean).map(safe).join(" · ")}</small></span></figcaption>
+    </figure>`;
+  });
+  const cta = `<div class="review-cta" data-reveal>
+      <div><h3>${list.length ? "¿Ya compraste?" : "Tu opinión cuenta"}</h3>
+      <p>${list.length ? "Cuéntanos cómo te fue con tu producto y aparece aquí." : "Estamos reuniendo las opiniones de nuestros clientes. Si ya compraste en ZERO LINE, cuéntanos cómo te fue y tu reseña puede aparecer aquí."}</p></div>
+      <a class="btn btn-lime wa-link" href="#" data-msg="¡Hola ZERO LINE! 👋⭐&#10;&#10;Quiero dejar mi reseña:&#10;Nombre: &#10;Ciudad: &#10;Producto: &#10;Calificación (1 a 5): &#10;Mi opinión: &#10;&#10;✅ Autorizo publicarla en la página.">Dejar mi reseña</a>
+    </div>`;
+  $("#reviews").classList.toggle("solo", !list.length);
+  $("#reviews").innerHTML = cards.join("") + cta;
+}
 
 /* ---------- Redes sociales ---------- */
 const SOCIAL_ICONS = {
@@ -1089,16 +1295,68 @@ $("#items").addEventListener("click", e => {
   if(dec){ cart[dec.dataset.dec]--; if(cart[dec.dataset.dec]<=0) delete cart[dec.dataset.dec]; }
   save(); renderCart();
 });
-$("#sendOrder").onclick = () => {
-  const ids = Object.keys(cart).filter(id => cart[id]>0 && findItem(id)); if(!ids.length) return;
-  let total = 0;
-  const lines = ids.map(id => {
-    const p = findItem(id); const sub = p.price*cart[id]; total += sub;
-    return `✅ ${cart[id]} x ${p.name} (Mod. #${p.model}) — ${fmt(sub)}${off(p) && p.bf ? ` (Black Friday -${p.bf}%)` : ""}`;
-  });
-  const msg = `¡Hola ZERO LINE! 👋🛒\n\n¡Quiero hacer este pedido! 🎉\n\n${lines.join("\n")}\n\n💰 *Total: ${fmt(total)}*\n\n📍 Mi ciudad es: `;
-  window.open(waUrl(msg), "_blank", "noopener");
+/* ---------- Formulario de pedido ---------- */
+const orderDlg = $("#orderDlg"), orderForm = $("#orderForm");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cartLines = () => Object.keys(cart).filter(id => cart[id]>0 && findItem(id)).map(id => {
+  const p = findItem(id); return {p, qty: cart[id], sub: p.price * cart[id]};
+});
+const phoneDigits = v => { let d = String(v).replace(/\D/g, ""); if(d.length === 12 && d.startsWith("57")) d = d.slice(2); return d; };
+const fieldChecks = {
+  fName:  () => $("#oName").value.trim().length >= 2,
+  fPhone: () => /^3\d{9}$/.test(phoneDigits($("#oPhone").value)),
+  fCity:  () => $("#oCity").value.trim().length >= 2,
+  fTerms: () => $("#oTerms").checked
 };
+function checkField(id){ const ok = fieldChecks[id](); $("#" + id).classList.toggle("invalid", !ok); return ok; }
+["oName","oPhone","oCity"].forEach(i => $("#" + i).addEventListener("input", e => {
+  const f = e.target.closest(".field"); if(f.classList.contains("invalid")) checkField(f.id);
+}));
+$("#oTerms").addEventListener("change", () => checkField("fTerms"));
+
+$("#sendOrder").onclick = () => {
+  const lines = cartLines(); if(!lines.length) return;
+  $("#oItems").innerHTML = lines.map(l => `<li><span>${l.qty} × ${esc(l.p.name)}</span><span>${fmt(l.sub)}</span></li>`).join("");
+  $("#oTotal").textContent = fmt(lines.reduce((n, l) => n + l.sub, 0));
+  try {
+    const saved = JSON.parse(localStorage.getItem("zl-cliente") || "null");
+    if(saved){ $("#oName").value ||= saved.name || ""; $("#oPhone").value ||= saved.phone || ""; $("#oCity").value ||= saved.city || ""; }
+  } catch(_) {}
+  orderForm.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+  toggleCart(false);
+  orderDlg.showModal();
+  setTimeout(() => { const first = ["oName","oPhone","oCity"].map(i => $("#" + i)).find(i => !i.value); (first || $("#oNotes")).focus(); }, 50);
+};
+
+orderForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const bad = Object.keys(fieldChecks).filter(id => !checkField(id));
+  if(bad.length){ const el = $("#" + bad[0]).querySelector("input"); el && el.focus(); return; }
+  const lines = cartLines(); if(!lines.length){ orderDlg.close(); return; }
+  const name = $("#oName").value.trim(), city = $("#oCity").value.trim(), notes = $("#oNotes").value.trim();
+  const d = phoneDigits($("#oPhone").value), phone = `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}`;
+  const total = lines.reduce((n, l) => n + l.sub, 0);
+  const items = lines.map(l => `✅ ${l.qty} x ${l.p.name} (Mod. #${l.p.model}) — ${fmt(l.sub)}${off(l.p) && l.p.bf ? ` (Black Friday -${l.p.bf}%)` : ""}`);
+  const msg = [
+    "¡Hola ZERO LINE! 👋🛒", "", "¡Quiero hacer este pedido! 🎉", "",
+    "*👤 Mis datos*",
+    `Nombre: ${name}`,
+    `Celular / WhatsApp: ${phone}`,
+    `Ciudad: ${city}`, "",
+    "*📦 Mi pedido*",
+    ...items, "",
+    `💰 *Total productos: ${fmt(total)}*`,
+    ...(notes ? ["", `📝 Notas: ${notes}`] : []),
+    "", "Quedo atento(a) a la confirmación de disponibilidad, envío y forma de pago. ¡Gracias! 🙌"
+  ].join("\n");
+  try {
+    if($("#oRemember").checked) localStorage.setItem("zl-cliente", JSON.stringify({name, phone: d, city}));
+    else localStorage.removeItem("zl-cliente");
+  } catch(_) {}
+  window.open(waUrl(msg), "_blank", "noopener");
+  orderDlg.close();
+  toast("¡Listo! Envía el mensaje en WhatsApp para confirmar tu pedido");
+});
 const drawer = $("#drawer"), scrim = $("#scrim");
 const toggleCart = open => { drawer.classList.toggle("open", open); scrim.classList.toggle("open", open); };
 $("#openCart").onclick = () => toggleCart(true);
@@ -1111,6 +1369,30 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("sh
 
 $("#year").textContent = new Date().getFullYear();
 renderCart();
+
+/* ---------- Datos estructurados del catálogo (Google lee nombre, precio y disponibilidad) ---------- */
+{
+  const base = "https://zerolinect.github.io/zeroline/";
+  const offer = (price, p) => ({"@type":"Offer", price, priceCurrency:"COP",
+    availability: p.agotado ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+    itemCondition:"https://schema.org/NewCondition", url: base + "#productos",
+    seller:{"@id": base + "#tienda"},
+    shippingDetails:{"@type":"OfferShippingDetails", shippingDestination:{"@type":"DefinedRegion", addressCountry:"CO"}},
+    hasMerchantReturnPolicy:{"@type":"MerchantReturnPolicy", applicableCountry:"CO",
+      returnPolicyCategory:"https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays:5,
+      returnMethod:"https://schema.org/ReturnByMail", returnFees:"https://schema.org/ReturnShippingFees"}});
+  const ld = {"@context":"https://schema.org", "@type":"ItemList", name:"Catálogo ZERO LINE",
+    itemListElement: PRODUCTS.map((p, i) => ({"@type":"ListItem", position: i + 1, item: {
+      "@type":"Product", name: p.name, description: `${p.kind}. ${p.specs.join(". ")}.`,
+      sku: p.versions ? p.versions[0].model : p.model, category: p.kind,
+      image: `${base}img/productos/${p.id}.webp`,
+      offers: p.versions
+        ? {"@type":"AggregateOffer", priceCurrency:"COP", lowPrice: Math.min(...p.versions.map(v => v.price)), highPrice: Math.max(...p.versions.map(v => v.price)), offerCount: p.versions.length, offers: p.versions.map(v => offer(v.price, p))}
+        : offer(p.price, p)
+    }}))};
+  const s = document.createElement("script"); s.type = "application/ld+json";
+  s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+}
 
 /* ---------- Movimiento ---------- */
 // Aparición suave al hacer scroll
