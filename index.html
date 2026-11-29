@@ -187,6 +187,11 @@
   .card .kind{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
   .card h3{font-family:"Barlow Condensed";font-weight:800;font-style:italic;text-transform:uppercase;font-size:28px;line-height:1}
   .card .model{font-size:13px;color:var(--muted)}
+  .vers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  #dVers .vers{margin:12px 0 4px}
+  .ver{padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:13px;color:var(--muted);transition:.15s}
+  .ver:hover{color:var(--text);border-color:#555}
+  .ver[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#000}
   .card ul{list-style:none;font-size:14px;color:#cfd2d6;display:grid;gap:4px}
   .card ul li{padding-left:16px;position:relative}
   .card ul li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:3px;background:var(--lime);transform:skewX(-30deg)}
@@ -693,6 +698,7 @@
         <p class="sub" id="dSub"></p>
         <ul id="dSpecs"></ul>
         <div style="color:var(--muted);font-size:14px">Modelo <b id="dModel" style="color:var(--text)"></b></div>
+        <div id="dVers"></div>
         <div class="price" id="dPrice" style="font-size:46px"></div>
         <div class="row">
           <button class="btn btn-lime" id="dAdd">Agregar al pedido</button>
@@ -778,6 +784,10 @@ const BLACK_FRIDAY = {
 /* AGOTADO — para marcar un producto sin stock, agrega  agotado:true
    dentro de su línea en PRODUCTS (ej.: {id:"k7", agotado:true, ...}). */
 
+/* VERSIONES — un producto con varias versiones (ej.: cable Tipo C o V8) usa
+   versions:[{id:"tc", label:"Tipo C", model:"12055", price:45500}, ...] en lugar de model y price.
+   El cliente elige la versión en la tarjeta o en el detalle; la foto es img/productos/<id>.webp. */
+
 const PRODUCTS = [
   {id:"airpod-pro-3", cat:"tws", kind:"Audífonos inalámbricos", name:"AirPod Pro 3", model:"1002807", price:120000, bf:10, page:3, sub:"Sonido envolvente en cada momento.", badge:"Top",
    specs:["Cancelación activa de ruido","Estuche con carga portátil","Llamadas manos libres nítidas","Sonido envolvente de alta calidad","Conexión Bluetooth rápida y estable"]},
@@ -805,20 +815,37 @@ const PRODUCTS = [
    specs:["Cargador CLK QC-100W","Carga ultra rápida 100W Premium","Tecnología GaN: más potencia en menos tamaño","Conexión Tipo C a Tipo C","Cable de 1 metro de longitud","Compatible con Power Delivery (PD)"]},
   {id:"clk-qc-07", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-07 Tipo C-Lightning", model:"1001114", price:50000, sub:"Carga rápida para tu iPhone.", badge:"Nuevo",
    specs:["Cargador CLK QC-07","Cable de datos y adaptador súper rápido 7A","Adaptador y cable 2 en 1","Conexión Tipo C a Lightning","Cable de 1 metro de longitud","Compatible con teléfono y portátil","Reconocimiento inteligente","Potencia: 40W"]},
-  {id:"clk-qc-01-tc", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-01 Tipo C", model:"12055", price:45500, sub:"Carga rápida y segura todos los días.", badge:"Nuevo",
-   specs:["Cargador CLK QC-01","Cable de datos y adaptador súper rápido 5.0A","Qualcomm Quick Charge 5.0","Cable USB a Tipo C","Cable de 1 metro de longitud","Microchip inteligente","Potencia: 18W"]},
-  {id:"clk-qc-01-v8", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-01 V8", model:"12054", price:46000, sub:"Carga rápida y segura todos los días.", badge:"Nuevo",
-   specs:["Cargador CLK QC-01","Cable de datos y adaptador súper rápido 5.0A","Qualcomm Quick Charge 5.0","Cable USB a V8 (Micro USB)","Cable de 1 metro de longitud","Microchip inteligente","Potencia: 18W"]}
+  {id:"clk-qc-01", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-01", sub:"Carga rápida y segura todos los días.", badge:"Nuevo",
+   versions:[{id:"tc", label:"Tipo C", model:"12055", price:45500}, {id:"v8", label:"V8 (Micro USB)", model:"12054", price:46000}],
+   specs:["Cargador CLK QC-01","Cable de datos y adaptador súper rápido 5.0A","Qualcomm Quick Charge 5.0","Disponible con cable Tipo C o V8 (Micro USB)","Cable de 1 metro de longitud","Microchip inteligente","Potencia: 18W"]}
 ];
 
 /* Aplica los descuentos de Black Friday (redondeados a la centena) */
 const bfEnd = new Date(BLACK_FRIDAY.termina).getTime();
 const bfOn = () => BLACK_FRIDAY.activo && Date.now() < bfEnd;
 if(bfOn()) PRODUCTS.forEach(p => {
-  if(!p.bf) return;
+  if(!p.bf || p.versions) return;
   p.antes = p.price;
   p.price = Math.round(p.price * (1 - p.bf / 100) / 100) * 100;
 });
+PRODUCTS.forEach(p => {
+  if(!p.versions) return;
+  if(bfOn() && p.bf) p.versions.forEach(v => { v.antes = v.price; v.price = Math.round(v.price * (1 - p.bf / 100) / 100) * 100; });
+  p.price = Math.min(...p.versions.map(v => v.price)); // para ordenar y "desde"
+});
+/* Versión elegida por producto y artículo concreto (clave "id" o "id:versión") */
+const sel = {};
+const curVer = p => p.versions.find(v => v.id === sel[p.id]) || p.versions[0];
+function findItem(key){
+  const [pid, vid] = String(key).split(":");
+  const p = PRODUCTS.find(x => x.id === pid); if(!p) return null;
+  if(!p.versions) return vid ? null : {...p, key: pid};
+  const v = p.versions.find(x => x.id === vid); if(!v) return null;
+  return {...p, key, name: `${p.name} ${v.label}`, model: v.model, price: v.price, antes: v.antes};
+}
+const itemOf = p => findItem(p.versions ? `${p.id}:${curVer(p).id}` : p.id);
+const versHtml = p => p.versions ? `<div class="vers" role="group" aria-label="Elige la versión">${p.versions.map(v =>
+  `<button class="ver" data-ver="${p.id}:${v.id}" aria-pressed="${v.id === curVer(p).id}">${v.label}</button>`).join("")}</div>` : "";
 const minPrice = Math.min(...PRODUCTS.filter(p => p.cat !== "power").map(p => p.price));
 PROMOS[PROMOS.findIndex(t => t.startsWith("Audífonos desde"))] = "Audífonos desde " + "$" + minPrice.toLocaleString("es-CO");
 
@@ -856,11 +883,11 @@ const badgeHtml = p => p.agotado ? `<span class="badge out">Agotado</span>`
 function renderGrid(){
   const q = norm(state.q.trim());
   let list = PRODUCTS.filter(p => state.filter==="all" || p.cat===state.filter);
-  if(q) list = list.filter(p => norm([p.name, p.kind, p.model, ...p.specs].join(" ")).includes(q));
+  if(q) list = list.filter(p => norm([p.name, p.kind, p.model, ...(p.versions || []).flatMap(v => [v.label, v.model]), ...p.specs].join(" ")).includes(q));
   if(state.sort) list = [...list].sort((a, b) => state.sort==="asc" ? a.price - b.price : b.price - a.price);
   $("#noResults").hidden = list.length > 0;
-  grid.innerHTML = list.map((p, i) => `
-    <article class="card${p.agotado ? " sold" : ""}" data-reveal style="--d:${(i % 4) * 0.08}s">
+  grid.innerHTML = list.map((p, i) => { const it = itemOf(p); return `
+    <article class="card${p.agotado ? " sold" : ""}" data-pid="${p.id}" data-reveal style="--d:${(i % 4) * 0.08}s">
       <div class="photo" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.name}">
         ${badgeHtml(p)}
         <img src="img/productos/${p.id}.webp" alt="${p.name}" loading="lazy">
@@ -868,17 +895,18 @@ function renderGrid(){
       <div class="body">
         <span class="kind">${p.kind}</span>
         <h3>${p.name}</h3>
-        <span class="model">Modelo #${p.model}</span>
+        <span class="model">Modelo #${it.model}</span>
+        ${versHtml(p)}
         <ul>${p.specs.slice(0,3).map(s=>`<li>${s}</li>`).join("")}</ul>
         <button class="more" data-open="${p.id}">Ver todas las características</button>
         <div class="foot">
-          <div class="prices">${priceHtml(p)}</div>
-          <button class="add" data-add="${p.id}" ${p.agotado ? "disabled" : ""} aria-label="${p.agotado ? `${p.name} agotado` : `Agregar ${p.name} al pedido`}">
+          <div class="prices">${priceHtml(it)}</div>
+          <button class="add" data-add="${it.key}" ${p.agotado ? "disabled" : ""} aria-label="${p.agotado ? `${p.name} agotado` : `Agregar ${p.name} al pedido`}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
           </button>
         </div>
       </div>
-    </article>`).join("");
+    </article>`; }).join("");
 }
 
 const filtersEl = $("#filters");
@@ -956,8 +984,7 @@ function openProduct(id){
   $("#dTitle").textContent = p.name;
   $("#dSub").textContent = p.sub;
   $("#dSpecs").innerHTML = p.specs.map(s => `<li>${s}</li>`).join("");
-  $("#dModel").textContent = "#" + p.model;
-  $("#dPrice").innerHTML = priceHtml(p);
+  showVersion(p);
   $("#dAdd").disabled = !!p.agotado;
   $("#dAdd").textContent = p.agotado ? "Agotado" : "Agregar al pedido";
   $("#dSheet").style.display = p.page ? "" : "none"; // sin ficha de catálogo, no se muestra el botón
@@ -973,8 +1000,27 @@ function openProduct(id){
   dlg.querySelector(".info").scrollTop = 0;
   dlg.querySelector(".modal").scrollTop = 0;
 }
+/* Muestra la versión elegida en el detalle y en la tarjeta */
+function showVersion(p){
+  const it = itemOf(p);
+  if(current && current.id === p.id){
+    $("#dVers").innerHTML = versHtml(p);
+    $("#dModel").textContent = "#" + it.model;
+    $("#dPrice").innerHTML = priceHtml(it);
+  }
+  const card = grid.querySelector(`.card[data-pid="${p.id}"]`); if(!card) return;
+  card.querySelector(".model").textContent = "Modelo #" + it.model;
+  card.querySelector(".prices").innerHTML = priceHtml(it);
+  card.querySelector(".add").dataset.add = it.key;
+  card.querySelectorAll(".ver").forEach(b => b.setAttribute("aria-pressed", b.dataset.ver === it.key));
+}
+function pickVersion(key){
+  const [pid, vid] = key.split(":"); sel[pid] = vid;
+  showVersion(PRODUCTS.find(x => x.id === pid));
+}
+$("#dVers").addEventListener("click", e => { const b = e.target.closest("[data-ver]"); if(b) pickVersion(b.dataset.ver); });
 $("#dRel").addEventListener("click", e => { const r = e.target.closest("[data-rel]"); if(r) openProduct(r.dataset.rel); });
-$("#dAdd").onclick = () => { addToCart(current.id); dlg.close(); };
+$("#dAdd").onclick = () => { addToCart(itemOf(current).key); dlg.close(); };
 $("#dSheet").onclick = () => {
   $("#sheetImg").src = `img/fichas/pag${String(current.page).padStart(2,"0")}.webp`;
   $("#sheetImg").alt = "Ficha de catálogo " + current.name;
@@ -985,6 +1031,7 @@ document.querySelectorAll("dialog").forEach(d => {
 });
 
 grid.addEventListener("click", e => {
+  const ver = e.target.closest("[data-ver]"); if(ver){ pickVersion(ver.dataset.ver); return; }
   const add = e.target.closest("[data-add]");
   if(add){ addToCart(add.dataset.add); add.classList.add("added"); setTimeout(()=>add.classList.remove("added"),500); return; }
   const op = e.target.closest("[data-open]"); if(op) openProduct(op.dataset.open);
@@ -999,21 +1046,21 @@ try { cart = JSON.parse(localStorage.getItem("zl-cart")) || {}; } catch(_) {}
 const save = () => { try { localStorage.setItem("zl-cart", JSON.stringify(cart)); } catch(_) {} };
 
 function addToCart(id){
-  if(PRODUCTS.find(p => p.id === id)?.agotado) return;
+  const it = findItem(id); if(!it || it.agotado) return;
   cart[id] = (cart[id]||0) + 1; save(); renderCart();
   const cc = $("#cartCount"); cc.classList.remove("bump"); void cc.offsetWidth; cc.classList.add("bump");
-  toast(`${PRODUCTS.find(p=>p.id===id).name} agregado al pedido`);
+  toast(`${it.name} agregado al pedido`);
 }
 function renderCart(){
-  const ids = Object.keys(cart).filter(id => cart[id]>0 && PRODUCTS.some(p=>p.id===id));
+  const ids = Object.keys(cart).filter(id => cart[id]>0 && findItem(id));
   const count = ids.reduce((n,id)=>n+cart[id],0);
-  const total = ids.reduce((n,id)=>n+cart[id]*PRODUCTS.find(p=>p.id===id).price,0);
+  const total = ids.reduce((n,id)=>n+cart[id]*findItem(id).price,0);
   $("#cartCount").textContent = count;
   $("#total").textContent = fmt(total);
   $("#sendOrder").disabled = !count;
   $("#sendOrder").style.opacity = count ? 1 : .4;
   $("#items").innerHTML = ids.length ? ids.map(id => {
-    const p = PRODUCTS.find(x=>x.id===id);
+    const p = findItem(id);
     return `<div class="item">
       <img src="img/productos/${p.id}.webp" alt="">
       <div><b>${p.name}</b><small>${fmt(p.price)}</small></div>
@@ -1029,10 +1076,10 @@ $("#items").addEventListener("click", e => {
   save(); renderCart();
 });
 $("#sendOrder").onclick = () => {
-  const ids = Object.keys(cart).filter(id => cart[id]>0 && PRODUCTS.some(p=>p.id===id)); if(!ids.length) return;
+  const ids = Object.keys(cart).filter(id => cart[id]>0 && findItem(id)); if(!ids.length) return;
   let total = 0;
   const lines = ids.map(id => {
-    const p = PRODUCTS.find(x=>x.id===id); const sub = p.price*cart[id]; total += sub;
+    const p = findItem(id); const sub = p.price*cart[id]; total += sub;
     return `• ${cart[id]} x ${p.name} (Mod. #${p.model}) — ${fmt(sub)}${off(p) && p.bf ? ` (Black Friday -${p.bf}%)` : ""}`;
   });
   const msg = `¡Hola ZERO LINE! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}\n\nMi ciudad es: `;
