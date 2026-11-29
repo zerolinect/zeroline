@@ -817,7 +817,9 @@ const PRODUCTS = [
    specs:["Cargador CLK QC-07","Cable de datos y adaptador súper rápido 7A","Adaptador y cable 2 en 1","Conexión Tipo C a Lightning","Cable de 1 metro de longitud","Compatible con teléfono y portátil","Reconocimiento inteligente","Potencia: 40W"]},
   {id:"clk-qc-01", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-01", sub:"Carga rápida y segura todos los días.", badge:"Nuevo",
    versions:[{id:"tc", label:"Tipo C", model:"12055", price:46000}, {id:"v8", label:"V8 (Micro USB)", model:"12054", price:45500}],
-   specs:["Cargador CLK QC-01","Cable de datos y adaptador súper rápido 5.0A","Qualcomm Quick Charge 5.0","Disponible con cable Tipo C o V8 (Micro USB)","Cable de 1 metro de longitud","Microchip inteligente","Potencia: 18W"]}
+   specs:["Cargador CLK QC-01","Cable de datos y adaptador súper rápido 5.0A","Qualcomm Quick Charge 5.0","Disponible con cable Tipo C o V8 (Micro USB)","Cable de 1 metro de longitud","Microchip inteligente","Potencia: 18W"]},
+  {id:"clk-qc-04-tc", cat:"charger", kind:"Cargador carga rápida", name:"Cargador CLK QC-04 TC", model:"1001845", price:41500, sub:"Carga súper rápida para tu Android.", badge:"Nuevo",
+   specs:["Cargador CLK QC-04TC","Cable USB a Tipo C","Cable de 1 metro de longitud","Cargador universal","Qualcomm Quick Charge 5.0","Carga súper rápida 5.0A"]}
 ];
 
 /* Aplica los descuentos de Black Friday (redondeados a la centena) */
@@ -846,7 +848,7 @@ function findItem(key){
 const itemOf = p => findItem(p.versions ? `${p.id}:${curVer(p).id}` : p.id);
 const versHtml = p => p.versions ? `<div class="vers" role="group" aria-label="Elige la versión">${p.versions.map(v =>
   `<button class="ver" data-ver="${p.id}:${v.id}" aria-pressed="${v.id === curVer(p).id}">${v.label}</button>`).join("")}</div>` : "";
-const minPrice = Math.min(...PRODUCTS.filter(p => p.cat !== "power").map(p => p.price));
+const minPrice = Math.min(...PRODUCTS.filter(p => ["tws","over","wired"].includes(p.cat)).map(p => p.price)); // solo audífonos
 PROMOS[PROMOS.findIndex(t => t.startsWith("Audífonos desde"))] = "Audífonos desde " + "$" + minPrice.toLocaleString("es-CO");
 
 const FILTERS = [
