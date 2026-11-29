@@ -738,7 +738,7 @@
       <div class="faq">
         <details data-reveal>
           <summary>¿Cómo hago un pedido?</summary>
-          <p>Agrega los productos que quieras con el botón <b>+</b>, abre <b>Mi pedido</b> arriba a la derecha y toca <b>Continuar con mi pedido</b>. Llena tu nombre, celular y ciudad, y toca <b>Enviar pedido por WhatsApp</b>: se abre el chat con todo listo, solo tienes que enviarlo.</p>
+          <p>Agrega los productos que quieras con el botón <b>+</b>, abre <b>Mi pedido</b> arriba a la derecha y toca <b>Continuar con mi pedido</b>. Llena tu nombre, celular, ciudad y dirección, y toca <b>Enviar pedido por WhatsApp</b>: se abre el chat con todo listo, solo tienes que enviarlo.</p>
         </details>
         <details data-reveal>
           <summary>¿Hacen envíos a mi ciudad?</summary>
@@ -880,6 +880,11 @@
           <input id="oCity" name="city" type="text" autocomplete="address-level2" placeholder="Ej.: Medellín" required maxlength="40">
           <span class="err">Escribe tu ciudad.</span>
         </div>
+      </div>
+      <div class="field" id="fAddress">
+        <label for="oAddress">Dirección de entrega</label>
+        <input id="oAddress" name="address" type="text" autocomplete="street-address" placeholder="Ej.: Calle 10 # 20-30, barrio Centro, apto 201" required maxlength="120">
+        <span class="err">Escribe la dirección donde recibes el pedido.</span>
       </div>
 
       <div class="summary" aria-live="polite">
@@ -1306,10 +1311,11 @@ const fieldChecks = {
   fName:  () => $("#oName").value.trim().length >= 2,
   fPhone: () => /^3\d{9}$/.test(phoneDigits($("#oPhone").value)),
   fCity:  () => $("#oCity").value.trim().length >= 2,
+  fAddress: () => $("#oAddress").value.trim().length >= 5,
   fTerms: () => $("#oTerms").checked
 };
 function checkField(id){ const ok = fieldChecks[id](); $("#" + id).classList.toggle("invalid", !ok); return ok; }
-["oName","oPhone","oCity"].forEach(i => $("#" + i).addEventListener("input", e => {
+["oName","oPhone","oCity","oAddress"].forEach(i => $("#" + i).addEventListener("input", e => {
   const f = e.target.closest(".field"); if(f.classList.contains("invalid")) checkField(f.id);
 }));
 $("#oTerms").addEventListener("change", () => checkField("fTerms"));
@@ -1320,12 +1326,12 @@ $("#sendOrder").onclick = () => {
   $("#oTotal").textContent = fmt(lines.reduce((n, l) => n + l.sub, 0));
   try {
     const saved = JSON.parse(localStorage.getItem("zl-cliente") || "null");
-    if(saved){ $("#oName").value ||= saved.name || ""; $("#oPhone").value ||= saved.phone || ""; $("#oCity").value ||= saved.city || ""; }
+    if(saved){ $("#oName").value ||= saved.name || ""; $("#oPhone").value ||= saved.phone || ""; $("#oCity").value ||= saved.city || ""; $("#oAddress").value ||= saved.address || ""; }
   } catch(_) {}
   orderForm.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
   toggleCart(false);
   orderDlg.showModal();
-  setTimeout(() => { const first = ["oName","oPhone","oCity"].map(i => $("#" + i)).find(i => !i.value); (first || $("#oNotes")).focus(); }, 50);
+  setTimeout(() => { const first = ["oName","oPhone","oCity","oAddress"].map(i => $("#" + i)).find(i => !i.value); (first || $("#oNotes")).focus(); }, 50);
 };
 
 orderForm.addEventListener("submit", e => {
@@ -1333,7 +1339,7 @@ orderForm.addEventListener("submit", e => {
   const bad = Object.keys(fieldChecks).filter(id => !checkField(id));
   if(bad.length){ const el = $("#" + bad[0]).querySelector("input"); el && el.focus(); return; }
   const lines = cartLines(); if(!lines.length){ orderDlg.close(); return; }
-  const name = $("#oName").value.trim(), city = $("#oCity").value.trim(), notes = $("#oNotes").value.trim();
+  const name = $("#oName").value.trim(), city = $("#oCity").value.trim(), address = $("#oAddress").value.trim(), notes = $("#oNotes").value.trim();
   const d = phoneDigits($("#oPhone").value), phone = `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}`;
   const total = lines.reduce((n, l) => n + l.sub, 0);
   const items = lines.map(l => `✅ ${l.qty} x ${l.p.name} (Mod. #${l.p.model}) — ${fmt(l.sub)}${off(l.p) && l.p.bf ? ` (Black Friday -${l.p.bf}%)` : ""}`);
@@ -1342,7 +1348,8 @@ orderForm.addEventListener("submit", e => {
     "*👤 Mis datos*",
     `Nombre: ${name}`,
     `Celular / WhatsApp: ${phone}`,
-    `Ciudad: ${city}`, "",
+    `Ciudad: ${city}`,
+    `Dirección: ${address}`, "",
     "*📦 Mi pedido*",
     ...items, "",
     `💰 *Total productos: ${fmt(total)}*`,
@@ -1350,7 +1357,7 @@ orderForm.addEventListener("submit", e => {
     "", "Quedo atento(a) a la confirmación de disponibilidad, envío y forma de pago. ¡Gracias! 🙌"
   ].join("\n");
   try {
-    if($("#oRemember").checked) localStorage.setItem("zl-cliente", JSON.stringify({name, phone: d, city}));
+    if($("#oRemember").checked) localStorage.setItem("zl-cliente", JSON.stringify({name, phone: d, city, address}));
     else localStorage.removeItem("zl-cliente");
   } catch(_) {}
   window.open(waUrl(msg), "_blank", "noopener");
